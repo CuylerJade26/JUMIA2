@@ -1,0 +1,6 @@
+{
+  "name": "Jumia online shopping",
+  "description": "Kenya's complete online shopping marketplace with 17 departments, 1,700+ curated products, KES pricing, M-Pesa & card checkout, delivery tracking, and admin analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

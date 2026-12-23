@@ -1,0 +1,270 @@
+{
+  "entities": {
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized marketplace administrator record",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "maxLength": 160 },
+        "grantedAt": { "type": "string", "format": "date-time" },
+        "grantedBy": { "type": "string", "maxLength": 128 }
+      },
+      "required": ["email", "grantedAt"]
+    },
+    "UserPublicProfile": {
+      "title": "UserPublicProfile",
+      "description": "Non-PII public customer display record",
+      "type": "object",
+      "properties": {
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "role": { "type": "string", "enum": ["customer"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["displayName", "role", "createdAt", "updatedAt"]
+    },
+    "UserPrivateProfile": {
+      "title": "UserPrivateProfile",
+      "description": "Isolated customer PII, addresses, wishlist, and recently viewed items",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 24 },
+        "county": { "type": "string", "maxLength": 60 },
+        "town": { "type": "string", "maxLength": 80 },
+        "streetAddress": { "type": "string", "maxLength": 200 },
+        "wishlistIds": { "type": "array" },
+        "recentlyViewedIds": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "updatedAt"]
+    },
+    "UserCart": {
+      "title": "UserCart",
+      "description": "Persisted shopping cart for authenticated customers",
+      "type": "object",
+      "properties": {
+        "items": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["items", "updatedAt"]
+    },
+    "ProductOverride": {
+      "title": "ProductOverride",
+      "description": "Admin-managed live product catalog record or price/stock override",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "brand": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "modelNumber": { "type": "string", "maxLength": 80 },
+        "categorySlug": { "type": "string", "maxLength": 80 },
+        "categoryName": { "type": "string", "maxLength": 100 },
+        "description": { "type": "string", "maxLength": 2000 },
+        "price": { "type": "number" },
+        "referencePrice": { "type": "number" },
+        "costPrice": { "type": "number" },
+        "priceOverridden": { "type": "boolean" },
+        "priceSource": { "type": "string", "enum": ["sample_catalogue", "admin_benchmark", "admin_override"] },
+        "lastComparedAt": { "type": "string", "maxLength": 40 },
+        "stock": { "type": "number" },
+        "isFlashSale": { "type": "boolean" },
+        "isOfficialStore": { "type": "boolean" },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "colors": { "type": "array" },
+        "sizes": { "type": "array" },
+        "active": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "brand", "categorySlug", "price", "stock", "active", "updatedAt"]
+    },
+    "CategoryConfig": {
+      "title": "CategoryConfig",
+      "description": "Shopping department configuration",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "maxLength": 100 },
+        "featured": { "type": "boolean" },
+        "active": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["slug", "name", "active", "updatedAt"]
+    },
+    "CompetitorBenchmark": {
+      "title": "CompetitorBenchmark",
+      "description": "Authorized competitor price comparison and 80% target margin audit record",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string", "maxLength": 128 },
+        "productName": { "type": "string", "maxLength": 180 },
+        "competitorSource": { "type": "string", "maxLength": 100 },
+        "referencePrice": { "type": "number" },
+        "targetPrice80": { "type": "number" },
+        "costPrice": { "type": "number" },
+        "estimatedMarginPct": { "type": "number" },
+        "published": { "type": "boolean" },
+        "comparedAt": { "type": "string", "maxLength": 40 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "competitorSource", "referencePrice", "targetPrice80", "costPrice", "comparedAt", "updatedAt"]
+    },
+    "BannerConfig": {
+      "title": "BannerConfig",
+      "description": "Homepage promotional banner or flash sale spotlight",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 120 },
+        "subtitle": { "type": "string", "maxLength": 220 },
+        "ctaLabel": { "type": "string", "maxLength": 40 },
+        "targetCategory": { "type": "string", "maxLength": 80 },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "active": { "type": "boolean" },
+        "sortOrder": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "ctaLabel", "active", "sortOrder", "updatedAt"]
+    },
+    "DeliveryZone": {
+      "title": "DeliveryZone",
+      "description": "Kenyan county/town shipping fee and transit timeline configuration",
+      "type": "object",
+      "properties": {
+        "county": { "type": "string", "maxLength": 60 },
+        "town": { "type": "string", "maxLength": 80 },
+        "feeKes": { "type": "number" },
+        "freeThresholdKes": { "type": "number" },
+        "estimatedDaysMin": { "type": "number" },
+        "estimatedDaysMax": { "type": "number" },
+        "codEnabled": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["county", "town", "feeKes", "estimatedDaysMin", "estimatedDaysMax", "codEnabled", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer purchase order with payment and delivery tracking",
+      "type": "object",
+      "properties": {
+        "orderNumber": { "type": "string", "maxLength": 40 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "customerName": { "type": "string", "maxLength": 100 },
+        "customerPhone": { "type": "string", "maxLength": 24 },
+        "customerEmail": { "type": "string", "maxLength": 160 },
+        "county": { "type": "string", "maxLength": 60 },
+        "town": { "type": "string", "maxLength": 80 },
+        "streetAddress": { "type": "string", "maxLength": 200 },
+        "items": { "type": "array" },
+        "subtotalKes": { "type": "number" },
+        "deliveryFeeKes": { "type": "number" },
+        "totalKes": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["mpesa", "card", "cod"] },
+        "paymentStatus": { "type": "string", "enum": ["pending", "paid", "failed", "cod_due"] },
+        "orderStatus": { "type": "string", "enum": ["pending_payment", "processing", "dispatched", "in_transit", "delivered", "cancelled"] },
+        "paymentReference": { "type": "string", "maxLength": 120 },
+        "trackingNumber": { "type": "string", "maxLength": 80 },
+        "estimatedDelivery": { "type": "string", "maxLength": 60 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderNumber", "userId", "customerName", "customerPhone", "county", "town", "streetAddress", "items", "subtotalKes", "deliveryFeeKes", "totalKes", "paymentMethod", "paymentStatus", "orderStatus", "createdAt", "updatedAt"]
+    },
+    "PaymentRecord": {
+      "title": "PaymentRecord",
+      "description": "Server-verified payment transaction record",
+      "type": "object",
+      "properties": {
+        "orderId": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "method": { "type": "string", "enum": ["mpesa", "card", "cod"] },
+        "amountKes": { "type": "number" },
+        "providerRef": { "type": "string", "maxLength": 120 },
+        "status": { "type": "string", "enum": ["initiated", "confirmed", "failed"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderId", "userId", "method", "amountKes", "status", "createdAt"]
+    },
+    "ProductReview": {
+      "title": "ProductReview",
+      "description": "Customer review and rating for a catalog product",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string", "maxLength": 128 },
+        "userId": { "type": "string", "maxLength": 128 },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "rating": { "type": "number" },
+        "title": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "comment": { "type": "string", "minLength": 4, "maxLength": 1000 },
+        "verifiedPurchase": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["published", "hidden"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "userId", "authorName", "rating", "title", "comment", "verifiedPurchase", "status", "createdAt", "updatedAt"]
+    },
+    "NewsletterSubscriber": {
+      "title": "NewsletterSubscriber",
+      "description": "Marketplace email newsletter signup",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "maxLength": 160 },
+        "subscribedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "subscribedAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Marketplace administrators registry"
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserPublicProfile" },
+      "description": "Non-PII customer profile"
+    },
+    "/users/{userId}/private/profile": {
+      "schema": { "$ref": "#/entities/UserPrivateProfile" },
+      "description": "Private customer PII, delivery addresses, wishlist, and history"
+    },
+    "/users/{userId}/private/cart": {
+      "schema": { "$ref": "#/entities/UserCart" },
+      "description": "Synced customer shopping cart"
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/ProductOverride" },
+      "description": "Admin-managed products and catalog overrides"
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/CategoryConfig" },
+      "description": "Marketplace category settings"
+    },
+    "/competitorBenchmarks/{benchmarkId}": {
+      "schema": { "$ref": "#/entities/CompetitorBenchmark" },
+      "description": "Competitor price benchmarks and 80% pricing audits"
+    },
+    "/banners/{bannerId}": {
+      "schema": { "$ref": "#/entities/BannerConfig" },
+      "description": "Homepage promotional banners"
+    },
+    "/deliveryZones/{zoneId}": {
+      "schema": { "$ref": "#/entities/DeliveryZone" },
+      "description": "Kenyan county and town delivery rates"
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders and shipment statuses"
+    },
+    "/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/PaymentRecord" },
+      "description": "Verified payment records"
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/ProductReview" },
+      "description": "Customer product reviews"
+    },
+    "/newsletter/{subscriberId}": {
+      "schema": { "$ref": "#/entities/NewsletterSubscriber" },
+      "description": "Newsletter subscription emails"
+    }
+  }
+}
